@@ -121,7 +121,7 @@ h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
 .property-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; margin: 0 0 12px; }
 .property-specs div { display: grid; gap: 3px; }
 .property-specs dt { color: #8d8478; font-size: 8px; }
-.property-specs dd { margin: 0; color: #383027; font-size: 9px; font-weight: 600; }
+.property-specs dd { margin: 0; color: #383027; font-size: 9px; font-weight: 600; overflow-wrap: anywhere; }
 .property-note { margin: auto 0 10px; color: #8b806f; font-size: 8px; line-height: 1.5; }
 .property-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; margin: auto -18px 0; padding: 0 18px; border-top: 1px solid rgba(36,26,19,.11); }
 .property-card-bottom a, .property-card-bottom button { padding: 0; border: 0; background: transparent; font-size: 8px; font-weight: 600; cursor: pointer; }

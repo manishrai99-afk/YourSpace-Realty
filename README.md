@@ -18,7 +18,7 @@
 [Email Us](mailto:yourspacerealty1819@gmail.com) &nbsp;•&nbsp;
 [Instagram @yourspacerealty](https://www.instagram.com/yourspacerealty/)
 
-[Live Website](https://manishrai99-afk.github.io/YourSpace-Realty/) &nbsp;•&nbsp;
+[Live Website](https://yourspacerealty.vercel.app/) &nbsp;•&nbsp;
 [GitHub Repository](https://github.com/manishrai99-afk/YourSpace-Realty) &nbsp;•&nbsp;
 [GitHub Profile](https://github.com/manishrai99-afk)
 
@@ -30,7 +30,7 @@
 
 **YourSpace Realty** is a MahaRERA-registered real estate consultancy (`A031362605100`) serving homebuyers, investors, and commercial clients across **Pune and Mumbai, Maharashtra**.
 
-This repository powers the official **YourSpace Realty** web presence—purpose-built as a **100% static, hardcoded lead-enquiry website**. Rather than relying on complex backends or paid CMS databases, every curated offering, advisory highlight, and conversion touchpoint is embedded directly in clean frontend code for instant load times, zero server maintenance, and reliable lead capture via **GitHub Pages**.
+This repository powers the official **YourSpace Realty** web presence—purpose-built as a **100% static, hardcoded lead-enquiry website**. Rather than relying on complex backends or paid CMS databases, every curated offering, advisory highlight, and conversion touchpoint is embedded directly in clean frontend code for instant load times, zero server maintenance, and reliable lead capture via **Vercel**.
 
 ---
 
@@ -60,15 +60,15 @@ Visitor Lands on Site
        └──► Direct Instant Touchpoints (Sticky Call, WhatsApp, Email, Instagram)
 ```
 
-### Key Planned Website Features
+### Website Features
 
 - **Zero-Backend Lead Capture:** Enquiry forms compile structured client requirements (City, Requirement Type, Budget Range, Contact Details) and trigger an instant pre-filled **WhatsApp message** (`+91 72494 54413`) with an **Email fallback** (`yourspacerealty1819@gmail.com`).
 - **Hardcoded Property & Advisory Showcase:** Easily maintainable static configuration for featured residential/commercial categories without database dependencies.
-- **Market Listings:** Five public 2 BHK listing summaries for Hinjawadi and Mahalunge link directly to their original Magicbricks listing pages. Prices and availability can change; the website states that these third-party details have not been independently verified by YourSpace Realty.
+- **Market Listings:** Ten summaries for Hinjawadi and Mahalunge: five public resale listings linked to their Magicbricks sources, plus five new under-construction projects linked to developer pages. Project phases, prices, availability and possession timelines can change; the website calls out this limitation.
 - **Luxury Brand Identity:** Styled around the official YourSpace Realty palette—warm ivory (`#FDF6E3`), metallic gold (`#C59B27` / `#D4AF37`), and deep espresso (`#2C1E12`) with Pune & Mumbai skyline accents.
 - **Mobile-First Conversion UX:** Sticky one-tap **Call** and **WhatsApp** action bar tailored for mobile property seekers.
 - **Compliance & Trust:** Prominent display of **MahaRERA Registration `A031362605100`** across header/footer trust sections.
-- **GitHub Pages Ready:** Pure static HTML5, CSS3, and Vanilla JavaScript—deploys directly from the `main` branch with zero build overhead.
+- **Vercel Production:** Pure static HTML5, CSS3 and Vanilla JavaScript. Vercel deploys the production site from the GitHub `main` branch without a framework build step.
 
 ---
 
@@ -83,7 +83,7 @@ Visitor Lands on Site
 
 ---
 
-## Planned Repository Structure
+## Repository Structure
 
 ```text
 YourSpace-Realty/
@@ -93,20 +93,14 @@ YourSpace-Realty/
 ├── js/
 │   └── main.js         # Enquiry form validation & WhatsApp/email lead routing
 ├── assets/             # Brand logo, skyline graphics & visual media
-├── .github/
-│   └── workflows/
-│       └── deploy.yml   # Publish the static site to GitHub Pages
 └── README.md           # Project documentation
 ```
 
 ---
 
-## Deployment (GitHub Pages)
+## Deployment (Vercel)
 
-GitHub Pages is configured to deploy the static files through the included GitHub Actions workflow. Every push to `main` starts a deployment:
-
-1. Open the **Actions** tab to follow the `Deploy to GitHub Pages` workflow.
-2. Share the live site at [https://manishrai99-afk.github.io/YourSpace-Realty/](https://manishrai99-afk.github.io/YourSpace-Realty/).
+Vercel is connected to this GitHub repository and publishes the static site from `main`. A push to `main` triggers a production deployment. Share the live site at [yourspacerealty.vercel.app](https://yourspacerealty.vercel.app/).
 
 ---
 
@@ -121,7 +115,7 @@ GitHub Pages is configured to deploy the static files through the included GitHu
 | **Locations** | Pune / Mumbai, Maharashtra |
 | **Instagram** | [@yourspacerealty](https://www.instagram.com/yourspacereality/) |
 | **GitHub Repository** | [manishrai99-afk/YourSpace-Realty](https://github.com/manishrai99-afk/YourSpace-Realty) |
-| **Live Website** | [yourspacerealty](https://manishrai99-afk.github.io/YourSpace-Realty/) |
+| **Live Website** | [yourspacerealty.vercel.app](https://yourspacerealty.vercel.app/) |
 | **MahaRERA No.** | `A031362605100` |
 
 </div>

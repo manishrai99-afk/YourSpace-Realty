@@ -45,7 +45,9 @@ listingFilters.forEach((filter) => {
       item.setAttribute("aria-pressed", String(active));
     });
     propertyCards.forEach((card) => {
-      card.hidden = selected !== "all" && card.dataset.locality !== selected;
+      const matches = selected === "all"
+        || (selected === "new" ? card.dataset.category === "new" : card.dataset.locality === selected);
+      card.hidden = !matches;
     });
   });
 });
