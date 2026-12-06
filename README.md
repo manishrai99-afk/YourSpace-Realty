@@ -103,12 +103,10 @@ YourSpace-Realty/
 
 ## Deployment (GitHub Pages)
 
-The repository includes a GitHub Actions workflow that deploys the static files on every push to `main`. Enable GitHub Pages once in the repository settings:
+GitHub Pages is configured to deploy the static files through the included GitHub Actions workflow. Every push to `main` starts a deployment:
 
-1. Open **Repository Settings** → **Pages**.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Open the **Actions** tab and confirm the `Deploy to GitHub Pages` run completes.
-4. Share the live site at [https://manishrai99-afk.github.io/YourSpace-Realty/](https://manishrai99-afk.github.io/YourSpace-Realty/).
+1. Open the **Actions** tab to follow the `Deploy to GitHub Pages` workflow.
+2. Share the live site at [https://manishrai99-afk.github.io/YourSpace-Realty/](https://manishrai99-afk.github.io/YourSpace-Realty/).
 
 ---
 
