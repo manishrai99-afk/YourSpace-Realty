@@ -51,8 +51,8 @@ The website is engineered as a **zero-backend lead-generation funnel** where eve
 ```text
 Visitor Lands on Site
        │
-       ├──► Quick Lead Enquiry Form (Name, Phone, City, Property Type, Budget)
-       │          └──► Generates formatted WhatsApp Lead / Mailto Dispatch
+       ├──► Property Shortlist Form (Name, Intent, Area, Home Type, Budget, Timeline)
+       │          └──► Opens a prefilled WhatsApp draft or an email draft for visitor review
        │
        ├──► Curated Service & Micro-Market Cards (Hardcoded Showcase)
        │          └──► Pre-filled "Enquire Now" CTA per category
@@ -62,11 +62,13 @@ Visitor Lands on Site
 
 ### Website Features
 
-- **Zero-Backend Lead Capture:** Enquiry forms compile structured client requirements (City, Requirement Type, Budget Range, Contact Details) and trigger an instant pre-filled **WhatsApp message** (`+91 72494 54413`) with an **Email fallback** (`yourspacerealty1819@gmail.com`).
+- **Broker-Style Lead Qualification:** The shortlist form asks for name, intent, preferred area, home type, budget band and timing, then opens a prefilled WhatsApp or email draft for the visitor to review and send. The static site does not store form answers.
+- **Campaign-Ready Attribution:** UTM source, medium, campaign, content and term labels are added to the enquiry draft. WhatsApp-start and page-view events are pushed to `dataLayer` without the visitor's name or preferences; no analytics or ad pixel is active until an account ID and tag setup are supplied.
 - **Hardcoded Property & Advisory Showcase:** Easily maintainable static configuration for featured residential/commercial categories without database dependencies.
 - **Market Listings:** Ten summaries for Hinjawadi and Mahalunge: five public resale listings linked to their Magicbricks sources, plus five new under-construction projects linked to developer pages. Project phases, prices, availability and possession timelines can change; the website calls out this limitation.
 - **Luxury Brand Identity:** Styled around the official YourSpace Realty palette—warm ivory (`#FDF6E3`), metallic gold (`#C59B27` / `#D4AF37`), and deep espresso (`#2C1E12`) with Pune & Mumbai skyline accents.
 - **Mobile-First Conversion UX:** Sticky one-tap **Call** and **WhatsApp** action bar tailored for mobile property seekers.
+- **Ad Landing Metadata:** Clear property-consultant messaging, canonical URL and Open Graph tags for campaign links and social previews.
 - **Compliance & Trust:** Prominent display of **MahaRERA Registration `A031362605100`** across header/footer trust sections.
 - **Vercel Production:** Pure static HTML5, CSS3 and Vanilla JavaScript. Vercel deploys the production site from the GitHub `main` branch without a framework build step.
 

@@ -4,8 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f9f6ee" />
-    <meta name="description" content="Thoughtful property advice for buying, leasing and investing in Pune and Mumbai. Find your space with YourSpace Realty." />
-    <title>YourSpace Realty — Find a place that feels like yours</title>
+    <meta name="description" content="Speak with a MahaRERA-registered property consultant for homes, new projects, investment advice, sales and leasing in Pune and Mumbai." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="YourSpace Realty" />
+    <meta property="og:title" content="YourSpace Realty — Property guidance for Pune &amp; Mumbai" />
+    <meta property="og:description" content="Find a home with clear, personal guidance from a MahaRERA-registered property consultant." />
+    <meta property="og:url" content="https://yourspacerealty.vercel.app/" />
+    <link rel="canonical" href="https://yourspacerealty.vercel.app/" />
+    <title>YourSpace Realty — Property guidance for Pune &amp; Mumbai</title>
     <link rel="icon" href="assets/yourspace-mark.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,10 +51,10 @@
         <div class="hero-shade"></div>
         <div class="hero-content">
           <div class="hero-copy">
-            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A more considered move</p>
-            <h1 id="hero-title">A place to belong.<br /><em>A move to make well.</em></h1>
-            <p class="hero-intro">The right home changes how a day feels. Let’s find a space that fits the life you’re building.</p>
-            <a class="text-link text-link-light" href="#homes">Explore your possibilities <span aria-hidden="true">↓</span></a>
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Pune &amp; Mumbai property guidance</p>
+            <h1 id="hero-title">Find your next home.<br /><em>Move with clarity.</em></h1>
+            <p class="hero-intro">Compare suitable homes and new projects with personal guidance from a MahaRERA-registered property consultant.</p>
+            <a class="text-link text-link-light" href="#listings">Explore homes and projects <span aria-hidden="true">↓</span></a>
           </div>
 
           <form class="search-card" id="discovery-form">
@@ -56,36 +62,76 @@
               <span class="search-mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
               </span>
-              <div><p class="eyebrow">Start with what you need</p><h2>Let’s find your space</h2></div>
+              <div><p class="eyebrow">A helpful first conversation</p><h2>Build my property shortlist</h2></div>
             </div>
+            <p class="search-intro">Share a few preferences so we can point you toward relevant options.</p>
             <fieldset class="intent-picker">
               <legend class="sr-only">I’m looking to</legend>
               <label><input type="radio" name="intent" value="Buy" checked /><span>Buy</span></label>
               <label><input type="radio" name="intent" value="Rent" /><span>Rent</span></label>
               <label><input type="radio" name="intent" value="Invest" /><span>Invest</span></label>
             </fieldset>
-            <label class="field-label" for="city">Where are you looking?</label>
+            <label class="field-label" for="lead-name">Your name</label>
+            <div class="input-wrap"><input id="lead-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" maxlength="80" required /></div>
+            <label class="field-label" for="area">Preferred area</label>
             <div class="select-wrap">
-              <select id="city" name="city">
-                <option value="Pune">Pune</option>
-                <option value="Mumbai">Mumbai</option>
-                <option value="Pune or Mumbai">I’m open to both</option>
+              <select id="area" name="area" required>
+                <option value="" disabled selected>Choose an area</option>
+                <option>Hinjawadi</option>
+                <option>Mahalunge</option>
+                <option>Another Pune neighbourhood</option>
+                <option>Mumbai</option>
+                <option>Open to suggestions</option>
               </select>
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </div>
-            <label class="field-label" for="home-type">What kind of space?</label>
+            <label class="field-label" for="home-type">Home type</label>
             <div class="select-wrap">
-              <select id="home-type" name="homeType">
-                <option>Apartment</option>
-                <option>Villa or bungalow</option>
+              <select id="home-type" name="homeType" required>
+                <option value="" disabled selected>Choose a property type</option>
+                <option>1 BHK apartment</option>
+                <option>2 BHK apartment</option>
+                <option>3 BHK apartment</option>
+                <option>4 BHK or larger</option>
+                <option>Villa or row house</option>
                 <option>Commercial property</option>
-                <option>Not sure yet</option>
+                <option>Still exploring</option>
               </select>
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </div>
-            <button class="button button-dark search-submit" type="submit">Start a conversation <span aria-hidden="true">↗</span></button>
+            <div class="form-pair">
+              <div>
+                <label class="field-label" for="budget">Budget range</label>
+                <div class="select-wrap">
+                  <select id="budget" name="budget" required>
+                    <option value="" disabled selected>Select a range</option>
+                    <option>Up to ₹75 lakh</option>
+                    <option>₹75 lakh–₹1.25 crore</option>
+                    <option>₹1.25–2 crore</option>
+                    <option>₹2 crore+</option>
+                    <option>Still exploring</option>
+                  </select>
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="timeline">When are you looking?</label>
+                <div class="select-wrap">
+                  <select id="timeline" name="timeline" required>
+                    <option value="" disabled selected>Select timing</option>
+                    <option>As soon as possible</option>
+                    <option>Within 3 months</option>
+                    <option>3–6 months</option>
+                    <option>6+ months</option>
+                    <option>Just researching</option>
+                  </select>
+                  <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </div>
+              </div>
+            </div>
+            <button class="button button-dark search-submit" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+            <p class="search-note">WhatsApp opens with a draft for you to review and send. This site doesn’t store your answers.</p>
             <a class="email-fallback" id="email-enquiry" href="mailto:yourspacerealty1819@gmail.com?subject=Property%20enquiry">Prefer email? Send us a note.</a>
-            <p class="search-note">No pressure. Just a good place to start.</p>
           </form>
         </div>
 
