@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yourspacerealty.vercel.app/sitemap.xml
