@@ -90,8 +90,17 @@ h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
 .button-dark:hover { background: #443626; }
 .search-submit { width: 100%; margin-top: 20px; }
 .email-fallback { display: block; margin-top: 11px; color: #71685e; text-align: center; font-size: 9px; text-decoration: underline; text-underline-offset: 2px; }
+.email-fallback[hidden] { display: none; }
 .email-fallback:hover { color: #8c641e; }
-.search-note { margin: 10px 0 0; color: #8e8578; text-align: center; font-size: 9px; }
+.form-consent { display: flex; align-items: flex-start; gap: 8px; margin: 15px 0 0; color: #62594f; font-size: 9px; line-height: 1.45; }
+.form-consent input { flex: 0 0 auto; width: 14px; height: 14px; margin: 1px 0 0; accent-color: var(--gold); }
+.form-consent a { text-decoration: underline; text-underline-offset: 2px; }
+.form-honey { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin: 10px 0 0; padding: 9px 10px; color: #315941; background: #eaf2eb; font-size: 10px; line-height: 1.45; }
+.form-status:empty { display: none; }
+.form-status[data-state="pending"] { color: #655b50; background: #f0eadc; }
+.form-status[data-state="error"] { color: #7d372b; background: #f7ebe7; }
+.search-note { margin: 10px 0 0; color: #756c61; text-align: center; font-size: 9px; line-height: 1.45; }
 .hero-caption { position: absolute; right: 5.4%; bottom: 24px; left: 5.4%; z-index: 1; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.75); font-size: 8px; letter-spacing: .11em; text-transform: uppercase; }
 .caption-rule { width: 46px; height: 1px; background: #d1ad5c; }
 
@@ -208,6 +217,12 @@ h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
 .contact-details a:last-child { margin-top: 3px; color: #d6b56d; }
 
 .site-footer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 35px; min-height: 113px; padding: 24px 5.4%; background: #f2ede1; }
+.privacy-main { width: min(820px, 89%); min-height: 65vh; margin: 0 auto; padding: 78px 0 92px; }
+.privacy-main h1 { margin-bottom: 18px; font-size: clamp(38px, 5vw, 58px); line-height: 1.12; }
+.privacy-main .privacy-updated { margin-bottom: 34px; color: var(--muted); font-size: 11px; }
+.privacy-main h2 { margin: 32px 0 10px; font-size: 22px; }
+.privacy-main p, .privacy-main li { color: #655b50; font-size: 13px; line-height: 1.8; }
+.privacy-main ul { padding-left: 20px; }
 .footer-brand .brand-copy strong { font-size: 18px; }
 .footer-brand img { width: 38px; height: 38px; }
 .site-footer > p { margin: 0; color: #70675c; font-size: 9px; line-height: 1.7; }

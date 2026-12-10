@@ -8,7 +8,7 @@
 
 [![MahaRERA Registered](https://img.shields.io/badge/MahaRERA-A031362605100-C59B27?style=for-the-badge&logoColor=white)](https://maharera.maharashtra.gov.in/)
 [![Regions](https://img.shields.io/badge/Locations-Pune%20%7C%20Mumbai-2C1E12?style=for-the-badge)]()
-[![Architecture](https://img.shields.io/badge/Architecture-Static%20Hardcoded%20Lead%20Enquiry-1F6FEB?style=for-the-badge)]()
+[![Architecture](https://img.shields.io/badge/Architecture-Website%20%2B%20Vercel%20Lead%20API-1F6FEB?style=for-the-badge)]()
 [![Instagram](https://img.shields.io/badge/Instagram-%40yourspacerealty-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/yourspacereality/)
 
 ---
@@ -30,7 +30,7 @@
 
 **YourSpace Realty** is a MahaRERA-registered real estate consultancy (`A031362605100`) serving homebuyers, investors, and commercial clients across **Pune and Mumbai, Maharashtra**.
 
-This repository powers the official **YourSpace Realty** web presence—purpose-built as a **100% static, hardcoded lead-enquiry website**. Rather than relying on complex backends or paid CMS databases, every curated offering, advisory highlight, and conversion touchpoint is embedded directly in clean frontend code for instant load times, zero server maintenance, and reliable lead capture via **Vercel**.
+This repository powers the **YourSpace Realty** website: a fast static frontend with a small Vercel serverless endpoint for consent-based property enquiries. Property summaries remain curated in the website code. When Zoho CRM credentials are configured in Vercel, the endpoint creates a lead record; otherwise, the form clearly offers WhatsApp as a fallback and does not claim that the enquiry was saved.
 
 ---
 
@@ -44,33 +44,32 @@ This repository powers the official **YourSpace Realty** web presence—purpose-
 
 ---
 
-## Hardcoded Lead-Enquiry Architecture
+## Lead Capture Architecture
 
-The website is engineered as a **zero-backend lead-generation funnel** where every visitor interaction guides directly to a qualified enquiry:
+The website combines a static property showcase with a small serverless lead endpoint:
 
 ```text
 Visitor Lands on Site
        │
-       ├──► Property Shortlist Form (Name, Intent, Area, Home Type, Budget, Timeline)
-       │          └──► Opens a prefilled WhatsApp draft or an email draft for visitor review
+       ├──► Shortlist Form (Name, Phone, Consent, Intent, Area, Home Type, Budget, Timeline)
+       │          └──► Vercel /api/leads ──► Zoho CRM Leads (when configured)
+       │                              └──► WhatsApp fallback if the CRM save fails
        │
-       ├──► Curated Service & Micro-Market Cards (Hardcoded Showcase)
-       │          └──► Pre-filled "Enquire Now" CTA per category
-       │
-       └──► Direct Instant Touchpoints (Sticky Call, WhatsApp, Email, Instagram)
+       ├──► Property cards ──► WhatsApp enquiry draft
+       └──► Direct call, WhatsApp, email and Instagram contact options
 ```
 
 ### Website Features
 
-- **Broker-Style Lead Qualification:** The shortlist form asks for name, intent, preferred area, home type, budget band and timing, then opens a prefilled WhatsApp or email draft for the visitor to review and send. The static site does not store form answers.
-- **Campaign-Ready Attribution:** UTM source, medium, campaign, content and term labels are added to the enquiry draft. WhatsApp-start and page-view events are pushed to `dataLayer` without the visitor's name or preferences; no analytics or ad pixel is active until an account ID and tag setup are supplied.
+- **Broker-Style Lead Qualification:** The form collects name, Indian phone number, contact consent, intent, preferred area, home type, budget band and timing. `/api/leads` validates the request and stores it in Zoho CRM only when the private credentials are configured in Vercel. A failed or unconfigured save is reported clearly and offers a WhatsApp draft; it never reports an unsaved enquiry as received.
+- **Campaign Attribution:** UTM source, medium, campaign, content and term are sent with a submitted lead to Zoho when configured. The site pushes non-personal interaction events to `dataLayer`, but has no analytics or advertising pixel installed by default.
 - **Hardcoded Property & Advisory Showcase:** Easily maintainable static configuration for featured residential/commercial categories without database dependencies.
 - **Market Listings:** Twenty-two summaries across Hinjawadi, Mahalunge and other Pune neighbourhoods: four resale homes, one under-construction home from a public listing, and seventeen new-project opportunities. Each card has a sourced project visual where available or a clearly labelled representative image. Prices, taxes, phases, availability and possession timelines are marked as indicative and must be reconfirmed.
 - **Luxury Brand Identity:** Styled around the official YourSpace Realty palette—warm ivory (`#FDF6E3`), metallic gold (`#C59B27` / `#D4AF37`), and deep espresso (`#2C1E12`) with Pune & Mumbai skyline accents.
 - **Mobile-First Conversion UX:** Sticky one-tap **Call** and **WhatsApp** action bar tailored for mobile property seekers.
 - **Ad Landing Metadata:** Clear property-consultant messaging, canonical URL and Open Graph tags for campaign links and social previews.
 - **Compliance & Trust:** Prominent display of **MahaRERA Registration `A031362605100`** across header/footer trust sections.
-- **Vercel Production:** Pure static HTML5, CSS3 and Vanilla JavaScript. Vercel deploys the production site from the GitHub `main` branch without a framework build step.
+- **Vercel Production:** Static HTML, CSS and JavaScript plus the Node.js serverless function in `api/leads.js`. Vercel deploys from the GitHub `main` branch without a frontend build step.
 
 ---
 
@@ -90,10 +89,15 @@ Visitor Lands on Site
 ```text
 YourSpace-Realty/
 ├── index.html          # Main landing page & hardcoded lead-enquiry funnel
+├── privacy.html        # Lead handling and contact privacy notice
 ├── css/
 │   └── styles.css      # Luxury ivory & gold theme, responsive layout
 ├── js/
-│   └── main.js         # Enquiry form validation & WhatsApp/email lead routing
+│   └── main.js         # Form submission, status, attribution and contact routing
+├── api/
+│   └── leads.js        # Validated Vercel endpoint; sends consented leads to Zoho CRM
+├── .env.example        # Names of local/Vercel settings; contains no secrets
+├── .gitignore          # Keeps credentials and deployment files out of Git
 ├── assets/             # Brand logo, skyline graphics & visual media
 └── README.md           # Project documentation
 ```
@@ -103,6 +107,8 @@ YourSpace-Realty/
 ## Deployment (Vercel)
 
 Vercel is connected to this GitHub repository and publishes the static site from `main`. A push to `main` triggers a production deployment. Share the live site at [yourspacerealty.vercel.app](https://yourspacerealty.vercel.app/).
+
+To activate CRM lead saving, set the Zoho OAuth environment variables in Vercel and redeploy. Follow [LEAD_SETUP.md](LEAD_SETUP.md); never commit credentials or paste them into chat. Until configured, the form will offer WhatsApp and will state that the enquiry was not saved.
 
 ---
 
